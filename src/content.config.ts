@@ -22,6 +22,8 @@ const pages = defineCollection({
     title: z.string().default(''),
     intro: z.string().default(''),
     email: z.string().optional(),
+    linkedin: z.string().optional(),
+    formKey: z.string().optional(),
   }),
 });
 

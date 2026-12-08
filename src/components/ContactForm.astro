@@ -1,0 +1,52 @@
+---
+// Formular de contact simplu (Web3Forms). Cheia de acces este publică prin design;
+// mesajele ajung pe emailul asociat cheii. Fără cheie, formularul nu apare.
+interface Props { lang: 'en' | 'ro'; accessKey?: string; email?: string; linkedin?: string; }
+const { lang, accessKey, email, linkedin } = Astro.props;
+const t = lang === 'ro'
+  ? { name: 'Nume', email: 'Email', message: 'Mesaj', send: 'Trimite mesajul', sending: 'Se trimite…', ok: 'Mulțumesc! Mesajul a fost trimis.', err: 'Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-mi direct pe email.', direct: 'Sau direct', subject: 'Mesaj nou de pe omihaila.com' }
+  : { name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending…', ok: 'Thank you! Your message has been sent.', err: 'The message could not be sent. Please try again or write to me directly by email.', direct: 'Or directly', subject: 'New message from omihaila.com' };
+const [user, domain] = (email ?? '').split('@');
+---
+<div class="contact-box">
+  {accessKey && (
+    <form class="contact-form" method="POST" action="https://api.web3forms.com/submit" data-ok={t.ok} data-err={t.err} data-sending={t.sending}>
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value={t.subject} />
+      <input type="hidden" name="from_name" value="omihaila.com" />
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>{t.name}<input type="text" name="name" required autocomplete="name" /></label>
+      <label>{t.email}<input type="email" name="email" required autocomplete="email" /></label>
+      <label>{t.message}<textarea name="message" rows="6" required></textarea></label>
+      <button type="submit" class="button primary">{t.send}</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  )}
+  <ul class="contact-links">
+    {email && <li><span>{t.direct}:</span> <a href="#" class="mail-link" data-u={user} data-d={domain}>{user} [at] {domain}</a></li>}
+    {linkedin && <li><span>LinkedIn:</span> <a href={linkedin} rel="noopener" target="_blank">linkedin.com/in/ovidiu-mihail-mihaila ↗</a></li>}
+  </ul>
+</div>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.mail-link').forEach(a => {
+    const addr = `${a.dataset.u}@${a.dataset.d}`;
+    a.href = `mailto:${addr}`; a.textContent = addr;
+  });
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const label = btn.textContent; btn.disabled = true; btn.textContent = form.dataset.sending ?? '';
+      status.textContent = ''; status.className = 'form-status';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (res.ok && data.success) { status.textContent = form.dataset.ok ?? ''; status.classList.add('ok'); form.reset(); }
+        else throw new Error('send failed');
+      } catch { status.textContent = form.dataset.err ?? ''; status.classList.add('bad'); }
+      btn.disabled = false; btn.textContent = label;
+    });
+  }
+</script>
