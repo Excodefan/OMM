@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import PostCards from '../../components/PostCards.astro';
 import RoleCard from '../../components/RoleCard.astro';
+import ReadingList from '../../components/ReadingList.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import { getEntry, render } from 'astro:content';
+import { getEntry, getCollection, render } from 'astro:content';
 import { getPosts } from '../../lib/posts';
 import { getProjects } from '../../lib/pages';
 import { languages, words, type Lang } from '../../lib/i18n';
@@ -21,12 +22,17 @@ const Body = page ? (await render(page)).Content : null;
 const experience = section === 'experience' ? await getEntry('experience', `experience-${lang}`) : undefined;
 const projects = section === 'projects' ? await getProjects(lang) : null;
 const posts = section === 'writing' ? await getPosts(lang) : [];
+const reading = section === 'writing'
+  ? (await getCollection('reading', ({ id, data }) => id.startsWith(`${lang}/`) && !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  : [];
 const heading = experience?.data.title || page?.data.title || defaultTitles[section];
 const intro = projects?.intro || experience?.data.intro || page?.data.intro || defaultIntros[section];
 ---
 <Base lang={lang} title={navTitles[section]}>
 <div class="page-head"><div class="eyebrow">{navTitles[section]}</div><h1>{heading}</h1><p>{intro}</p></div>
-{section === 'writing' && <section class="section">{posts.length ? <PostCards posts={posts} lang={lang}/> : <p>{t.noPost}</p>}</section>}
+{section === 'writing' && reading.length > 0 && <ReadingList items={reading} lang={lang} />}
+{section === 'writing' && posts.length > 0 && <section class="section">{reading.length > 0 && <h2>{lang === 'ro' ? 'Articole' : 'Articles'}</h2>}<PostCards posts={posts} lang={lang}/></section>}
+{section === 'writing' && reading.length === 0 && posts.length === 0 && <section class="section"><p>{t.noPost}</p></section>}
 {Body && <div class="prose"><Body /></div>}
 {section === 'contact' && <ContactForm lang={lang} accessKey={page?.data.formKey} email={page?.data.email} linkedin={page?.data.linkedin} />}
 {experience && (

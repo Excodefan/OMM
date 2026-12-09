@@ -72,4 +72,19 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { posts, pages, projects, experience, home };
+// Selected Reading: src/content/reading/{en,ro}/*.yaml (se adaugă din Keystatic → Selected Reading)
+const reading = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/reading' }),
+  schema: z.object({
+    title: z.string(),
+    sourceName: z.string().default(''),
+    sourceUrl: z.string().default(''),
+    date: z.coerce.date(),
+    sector: z.string().default('other'),
+    summary: z.string().default(''),
+    observation: z.string().default(''),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { posts, pages, projects, experience, home, reading };
