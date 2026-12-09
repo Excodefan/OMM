@@ -53,6 +53,12 @@ const experience = defineCollection({
 const home = defineCollection({
   loader: glob({ pattern: 'home-*.yaml', base: './src/content/pages' }),
   schema: z.object({
+    heroKicker: z.string().default(''),
+    expTitle: z.string().default(''),
+    expText: z.string().default(''),
+    expCta: z.string().default(''),
+    showProjects: z.boolean().default(false),
+    stats: z.array(z.object({ value: z.string(), label: z.string().default('') })).default([]),
     heroTitle: z.string().default(''),
     heroText: z.string().default(''),
     heroPrimary: z.string().default(''),
