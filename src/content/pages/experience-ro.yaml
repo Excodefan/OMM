@@ -158,6 +158,7 @@ items:
       - "Managementul proiectelor"
       - "Transformare organizațională"
     story: piatra
+    collapsed: true
   - role: "Analist de sisteme / Inginer software"
     organization: "SSI North America"
     period: "Iunie 1999 – iunie 2005"
@@ -178,6 +179,7 @@ items:
       - "Arhitecturi distribuite"
       - "Analiză de business"
     story: ssi
+    collapsed: true
   - role: "Manager — Planificarea producției"
     organization: "Weber Marking Systems"
     period: "Ianuarie 1998 – iunie 1999"
@@ -192,6 +194,7 @@ items:
       - "Operațiuni"
       - "Procese de business"
     story: canada
+    collapsed: true
   - role: "Analist programator"
     organization: "Sefrad Digital"
     period: "Mai 1996 – mai 1998"
@@ -206,6 +209,7 @@ items:
       - "Microsoft Access"
       - "Raportare"
     story: none
+    collapsed: true
   - role: "Inginer / Suport tehnic pentru vânzări"
     organization: "Romforest SA"
     period: "Iunie 1993 – mai 1995"
@@ -222,3 +226,4 @@ items:
       - "Relația cu clienții"
       - "Programare"
     story: early90s
+    collapsed: true

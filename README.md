@@ -44,3 +44,14 @@ Hosting recomandat: **Cloudflare Pages** (gratuit) conectat la repo-ul GitHub:
 - Editorul Keystatic funcționează doar la `npm run dev`; nu face parte din site-ul publicat. Editare online (din telefon / fără calculator) se poate adăuga ulterior prin modul GitHub al Keystatic, dar cere un server (adaptor) și o aplicație GitHub — deliberat lăsat pentru mai târziu.
 - Articolele folosesc Markdoc (`.mdoc`) — sintaxă Markdown obișnuită pentru titluri, liste, linkuri, citate, imagini.
 - Imaginile din articole: pune-le în `public/images/` și referă-le ca `/images/nume.jpg`.
+
+## CV (PDF)
+
+CV-urile descărcabile (`public/cv/Ovidiu-Mihaila-CV-EN.pdf` și `-RO.pdf`) sunt generate din textele paginii Experience și din introducerea de pe About:
+
+```
+pip install reportlab pyyaml
+python3 scripts/build_cv.py
+```
+
+Rulează scriptul după ce modifici rolurile și fă commit la PDF-urile noi. Rolurile marcate „Show under Earlier career” în Keystatic apar pliate pe site și pe scurt în CV.

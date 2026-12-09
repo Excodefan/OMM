@@ -134,3 +134,19 @@ p { color:var(--muted); }
 .contact-links { list-style:none; margin:34px 0 0; padding:0; display:grid; gap:8px; font-size:15px; }
 .contact-links span { color:var(--muted); }
 .contact-links a { color:var(--accent); font-weight:650; }
+
+/* Experience: cuprins, CV, secțiune pliată */
+.exp-tools { display:grid; gap:22px; padding:0 0 38px; }
+.exp-tools .button { justify-self:start; }
+.role-index ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; }
+@media(max-width:700px){ .role-index ol { grid-template-columns:1fr; } }
+.role-index a { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; color:var(--text); }
+.role-index a:hover { color:var(--accent); }
+.role-index a span { color:var(--muted); font-size:12.5px; white-space:nowrap; }
+.role-index a strong { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.roles [id^="role-"], .early [id^="role-"] { scroll-margin-top:24px; }
+.early { border-top:1px solid var(--line); margin:30px 0 70px; }
+.early summary { cursor:pointer; list-style:none; padding:22px 0; font-family:Georgia,'Times New Roman',serif; font-size:clamp(22px,3vw,30px); color:var(--brand-ink); }
+.early summary::-webkit-details-marker { display:none; }
+.early summary::after { content:'+'; float:right; color:var(--accent); font-family:Inter,system-ui,sans-serif; }
+.early[open] summary::after { content:'–'; }

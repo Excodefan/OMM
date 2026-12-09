@@ -29,6 +29,36 @@ const intro = projects?.intro || experience?.data.intro || page?.data.intro || d
 {section === 'writing' && <section class="section">{posts.length ? <PostCards posts={posts} lang={lang}/> : <p>{t.noPost}</p>}</section>}
 {Body && <div class="prose"><Body /></div>}
 {section === 'contact' && <ContactForm lang={lang} accessKey={page?.data.formKey} email={page?.data.email} linkedin={page?.data.linkedin} />}
-{experience && <div class="roles">{experience.data.items.map(r => <RoleCard role={r} lang={lang} />)}</div>}
+{experience && (
+  <>
+    <div class="exp-tools">
+      <a class="button primary" href={`/cv/Ovidiu-Mihaila-CV-${lang.toUpperCase()}.pdf`} download>{lang === 'ro' ? 'Descarcă CV (PDF)' : 'Download CV (PDF)'} ↓</a>
+      <nav class="role-index" aria-label={lang === 'ro' ? 'Cuprins' : 'Overview'}>
+        <ol>{experience.data.items.map((r, i) => <li><a href={`#role-${i}`} data-early={r.collapsed ? 'true' : undefined}><strong>{(r.organization.match(/\(([A-Z]{3,})\)/)?.[1]) ?? r.organization.replace(/ — .*$/, '').replace(/^(Primăria Municipiului|City of) /, '')}</strong><span>{r.period}</span></a></li>)}</ol>
+      </nav>
+    </div>
+    <div class="roles">{experience.data.items.map((r, i) => !r.collapsed && <RoleCard role={r} lang={lang} id={`role-${i}`} />)}</div>
+    {experience.data.items.some(r => r.collapsed) && (
+      <details class="early" id="early">
+        <summary>{lang === 'ro' ? 'Început de carieră · 1993–2009' : 'Earlier career · 1993–2009'}</summary>
+        <div class="roles">{experience.data.items.map((r, i) => r.collapsed && <RoleCard role={r} lang={lang} id={`role-${i}`} />)}</div>
+      </details>
+    )}
+    <script is:inline>
+      (function () {
+        function openFor(hash) {
+          var el = hash && document.getElementById(hash.slice(1));
+          var d = el && el.closest('details');
+          if (d) { d.open = true; el.scrollIntoView(); }
+        }
+        openFor(location.hash);
+        window.addEventListener('hashchange', function () { openFor(location.hash); });
+        document.querySelectorAll('.role-index a[data-early]').forEach(function (a) {
+          a.addEventListener('click', function (e) { var d = document.getElementById('early'); if (d) d.open = true; var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); setTimeout(function () { t.scrollIntoView({ behavior: 'smooth' }); }, 30); } });
+        });
+      })();
+    </script>
+  </>
+)}
 {projects && <div class="cards">{projects.items.map((p,i) => <div class="card project-card"><div class="project-icon">{['◇','▤','◈'][i%3]}</div><h3>{p.name}</h3><p>{p.description}</p>{p.status && <span class="chip">{p.status}</span>}</div>)}</div>}
 </Base>

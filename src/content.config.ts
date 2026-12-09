@@ -44,7 +44,7 @@ const experience = defineCollection({
     intro: z.string().default(''),
     items: z.array(z.object({
       role: z.string(), organization: z.string().default(''), period: z.string().default(''), location: z.string().default(''),
-      text: z.string().default(''), areas: z.array(z.string()).default([]), story: z.string().default('none'),
+      text: z.string().default(''), areas: z.array(z.string()).default([]), story: z.string().default('none'), collapsed: z.boolean().default(false),
     })).default([]),
   }),
 });
