@@ -1,11 +1,11 @@
 ---
 import StoryPlayer from './StoryPlayer.astro';
-interface Props { role: { role: string; organization: string; period: string; location: string; text: string; areas: string[]; story: string }; lang: 'en' | 'ro'; }
-const { role, lang } = Astro.props;
+interface Props { role: { role: string; organization: string; period: string; location: string; text: string; areas: string[]; story: string }; lang: 'en' | 'ro'; id?: string; }
+const { role, lang, id } = Astro.props;
 const paragraphs = role.text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
 const story = ['teletrans','mipe','electrica','deer','arhivio','expert','crpcis','piatra','ssi','canada','early90s'].includes(role.story) ? (role.story as 'teletrans'|'mipe'|'electrica'|'deer'|'arhivio'|'expert'|'crpcis'|'piatra'|'ssi'|'canada'|'early90s') : null;
 ---
-<article class="role">
+<article class="role" id={id}>
   <header class="role-head">
     <div class="eyebrow">{role.period}{role.location && ` · ${role.location}`}</div>
     <h2>{role.role}</h2>

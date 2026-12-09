@@ -158,6 +158,7 @@ items:
       - "Project Management"
       - "Organizational Transformation"
     story: piatra
+    collapsed: true
   - role: "Systems Analyst / Software Engineer"
     organization: "SSI North America"
     period: "June 1999 – June 2005"
@@ -178,6 +179,7 @@ items:
       - "Distributed Architectures"
       - "Business Analysis"
     story: ssi
+    collapsed: true
   - role: "Production Planning Manager"
     organization: "Weber Marking Systems"
     period: "January 1998 – June 1999"
@@ -192,6 +194,7 @@ items:
       - "Operations"
       - "Business Processes"
     story: canada
+    collapsed: true
   - role: "Programmer Analyst"
     organization: "Sefrad Digital"
     period: "May 1996 – May 1998"
@@ -206,6 +209,7 @@ items:
       - "Microsoft Access"
       - "Reporting"
     story: none
+    collapsed: true
   - role: "Engineer / Technical Sales Support"
     organization: "Romforest SA"
     period: "June 1993 – May 1995"
@@ -222,3 +226,4 @@ items:
       - "Customer Relations"
       - "Early Programming"
     story: early90s
+    collapsed: true

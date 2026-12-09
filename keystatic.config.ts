@@ -34,6 +34,7 @@ const experienceSchema = (l: { title: string; intro: string }) => ({
       location: fields.text({ label: 'Location / Locație' }),
       text: fields.text({ label: 'Description (separate paragraphs with an empty line)', multiline: true }),
       areas: fields.array(fields.text({ label: 'Area' }), { label: 'Key areas', itemLabel: (p) => p.value || 'Area' }),
+      collapsed: fields.checkbox({ label: "Show under 'Earlier career' (collapsed section)", defaultValue: false }),
       story: fields.select({
         label: 'Career Story animation',
         options: [
