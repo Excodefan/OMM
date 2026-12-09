@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import type { Lang } from '../lib/i18n';
 import { words, navSlugs, localPath } from '../lib/i18n';
+import { cfBeaconToken } from '../lib/site';
 interface Props { lang: Lang; title?: string; description?: string; altHref?: string; altFallback?: string; noindex?: boolean; jsonLd?: boolean; }
 const { lang, title, description, altHref, altFallback, noindex, jsonLd } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -54,6 +55,7 @@ const pageTitle = title ? `${title} | O/M/M` : 'O/M/M — Technology, people & p
   </header>
   <main><slot /></main>
   <footer class="footer"><div class="footer-signature"><div class="footer-name">OVIDIU MIHAIL MIHĂILĂ</div></div><span class="footer-copyright">© {new Date().getFullYear()}</span></footer>
+ {cfBeaconToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}></script>}
  </div>
  <script is:inline>
   document.querySelector('#theme-toggle')?.addEventListener('click', () => {
