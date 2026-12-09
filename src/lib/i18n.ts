@@ -43,3 +43,21 @@ export const words = {
 export const navSlugs = ['', 'about', 'writing', 'experience', 'projects', 'contact'];
 export function validLang(input: string | undefined): input is Lang { return input === 'en' || input === 'ro'; }
 export function localPath(lang: Lang, segment = '') { return `/${lang}/${segment ? segment.replace(/^\/+|\/+$/g,'')+'/' : ''}`; }
+
+// Descrieri pentru motoarele de căutare (text afișat sub titlu în Google), câte una pe pagină.
+export const metaDescriptions: Record<Lang, Record<'about' | 'writing' | 'experience' | 'projects' | 'contact', string>> = {
+  en: {
+    about: 'Ovidiu Mihail Mihăilă: software engineering, IT management and project delivery across Romania, Canada and the US, now assessing EU-funded IT projects.',
+    experience: 'Professional experience since 1993: IT expert, project manager and executive roles in energy, public sector and software, with short animated stories.',
+    writing: 'Selected reading and notes on applied AI, technology and management, with links to original sources and personal observations.',
+    projects: 'Practical tools, automation projects and experiments with AI and emerging technologies, currently being curated.',
+    contact: 'Get in touch with Ovidiu Mihail Mihăilă about technology, project management, digital transformation and practical AI.',
+  },
+  ro: {
+    about: 'Ovidiu Mihail Mihăilă: dezvoltare software, management IT și proiecte în România, Canada și SUA; în prezent evaluează proiecte IT cu fonduri europene.',
+    experience: 'Experiență din 1993: expert IT, manager de proiect și conducere în energie, sector public și software, cu scurte animații Career Stories.',
+    writing: 'Lecturi selectate și note despre AI aplicat, tehnologie și management, cu trimiteri la sursele originale și observații personale.',
+    projects: 'Instrumente practice, proiecte de automatizare și experimente cu AI și tehnologii emergente, în curs de pregătire.',
+    contact: 'Contactează-l pe Ovidiu Mihail Mihăilă pentru discuții despre tehnologie, managementul proiectelor, transformare digitală și AI practic.',
+  },
+};
