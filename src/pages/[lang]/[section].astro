@@ -7,7 +7,7 @@ import ContactForm from '../../components/ContactForm.astro';
 import { getEntry, getCollection, render } from 'astro:content';
 import { getPosts } from '../../lib/posts';
 import { getProjects } from '../../lib/pages';
-import { languages, words, type Lang } from '../../lib/i18n';
+import { languages, words, metaDescriptions, type Lang } from '../../lib/i18n';
 export function getStaticPaths() { return languages.flatMap(lang => ['about','writing','experience','projects','contact'].map(section => ({params:{lang,section}}))); }
 const lang = Astro.params.lang as Lang;
 const section = Astro.params.section as 'about'|'writing'|'experience'|'projects'|'contact';
@@ -28,7 +28,7 @@ const reading = section === 'writing'
 const heading = experience?.data.title || page?.data.title || defaultTitles[section];
 const intro = projects?.intro || experience?.data.intro || page?.data.intro || defaultIntros[section];
 ---
-<Base lang={lang} title={navTitles[section]}>
+<Base lang={lang} title={navTitles[section]} description={metaDescriptions[lang][section]}>
 <div class="page-head"><div class="eyebrow">{navTitles[section]}</div><h1>{heading}</h1><p>{intro}</p></div>
 {section === 'writing' && reading.length > 0 && <ReadingList items={reading} lang={lang} />}
 {section === 'writing' && posts.length > 0 && <section class="section">{reading.length > 0 && <h2>{lang === 'ro' ? 'Articole' : 'Articles'}</h2>}<PostCards posts={posts} lang={lang}/></section>}
