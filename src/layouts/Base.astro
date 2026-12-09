@@ -23,6 +23,7 @@ const pageTitle = title ? `${title} | O/M/M` : 'O/M/M — Technology, people & p
  <meta name="description" content={description ?? t.intro} />
  <title>{pageTitle}</title>
  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+ <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
  {(!altFallback || altHref) && <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)} />}
  {(!altFallback || altHref) && <link rel="alternate" hreflang={opposite} href={new URL(languagePath, Astro.site)} />}
@@ -45,8 +46,8 @@ const pageTitle = title ? `${title} | O/M/M` : 'O/M/M — Technology, people & p
 <body>
  <div class="site-wrap">
   <header class="site-header">
-   <a href={localPath(lang)} class="site-logo" aria-label="O Mihail A — Home">
-    <span>O</span><span class="logo-dot">.</span><span>MIHAIL</span><span class="logo-dot">.</span><span>A</span>
+   <a href={localPath(lang)} class="site-logo" aria-label="Ovidiu Mihail Mihăilă — Home">
+    <span>OVIDIU</span><span class="logo-dot">.</span><span>MIHAIL</span><span class="logo-dot">.</span><span>MIHĂILĂ</span><span class="logo-dot">.</span>
    </a>
    <nav class="main-nav" aria-label="Main navigation">
     {navSlugs.map((slug, i) => <a class:list={['nav-link', { active: currentSegment.replace(/\/$/,'') === slug }]} href={localPath(lang,slug)}>{t.nav[i]}</a>)}
