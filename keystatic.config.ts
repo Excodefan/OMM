@@ -57,7 +57,7 @@ const experienceSchema = (l: { title: string; intro: string }) => ({
     { label: 'Roles (newest first)', itemLabel: (p) => p.fields.role.value || 'Role' },
   ),
 });
-const homeSchema = (lang: 'en' | 'ro') => (lang === 'en' ? {
+const homeBase = (lang: 'en' | 'ro') => (lang === 'en' ? {
   heroTitle: fields.text({ label: 'Hero: title' }),
   heroText: fields.text({ label: 'Hero: text', multiline: true }),
   heroPrimary: fields.text({ label: 'Hero: main button (→ Experience)' }),
@@ -111,6 +111,25 @@ const readingSchema = (l: { title: string; source: string; url: string; date: st
   observation: fields.text({ label: l.obs, multiline: true }),
   draft: fields.checkbox({ label: l.draft, defaultValue: true }),
 });
+
+const homeExtra = (lang: 'en' | 'ro') => {
+  const ro = lang === 'ro';
+  return {
+    heroKicker: fields.text({ label: ro ? 'Hero: linie de prezentare (nume + rol, deasupra titlului)' : 'Hero: intro line (name + role, above the title)' }),
+    stats: fields.array(
+      fields.object({
+        value: fields.text({ label: ro ? 'Valoare (ex. 30+)' : 'Value (e.g. 30+)' }),
+        label: fields.text({ label: ro ? 'Descriere' : 'Label' }),
+      }),
+      { label: ro ? 'Bandă de repere (sub hero)' : 'Key facts strip (below hero)', itemLabel: (p) => p.fields.value.value || 'Fact' },
+    ),
+    expTitle: fields.text({ label: ro ? 'Bloc Experiență: titlu' : 'Experience block: title' }),
+    expText: fields.text({ label: ro ? 'Bloc Experiență: text' : 'Experience block: text', multiline: true }),
+    expCta: fields.text({ label: ro ? 'Bloc Experiență: buton' : 'Experience block: button' }),
+    showProjects: fields.checkbox({ label: ro ? 'Arată blocul Proiecte pe pagina de start' : 'Show the Projects block on the home page', defaultValue: false }),
+  };
+};
+const homeSchema = (lang: 'en' | 'ro') => ({ ...homeBase(lang), ...homeExtra(lang) });
 
 const projectsSchema = (intro: string, itemLabel: string, name: string, desc: string, status: string) => ({
   intro: fields.text({ label: intro, multiline: true }),
