@@ -2,7 +2,10 @@
 // Formular de contact simplu (Web3Forms). Cheia de acces este publică prin design;
 // mesajele ajung pe emailul asociat cheii. Fără cheie, formularul nu apare.
 interface Props { lang: 'en' | 'ro'; accessKey?: string; email?: string; linkedin?: string; }
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
 const { lang, accessKey, email, linkedin } = Astro.props;
+// Rețele sociale: pentru X sau WhatsApp se adaugă aici un element nou (icon din @fortawesome/free-brands-svg-icons).
+const socials = [linkedin && { name: 'LinkedIn', href: linkedin, icon: faLinkedin }].filter(Boolean) as { name: string; href: string; icon: typeof faLinkedin }[];
 const t = lang === 'ro'
   ? { name: 'Nume', email: 'Email', message: 'Mesaj', send: 'Trimite mesajul', sending: 'Se trimite…', ok: 'Mulțumesc! Mesajul a fost trimis.', err: 'Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-mi direct pe email.', direct: 'Sau direct', subject: 'Mesaj nou de pe omihaila.com' }
   : { name: 'Name', email: 'Email', message: 'Message', send: 'Send message', sending: 'Sending…', ok: 'Thank you! Your message has been sent.', err: 'The message could not be sent. Please try again or write to me directly by email.', direct: 'Or directly', subject: 'New message from omihaila.com' };
@@ -22,10 +25,18 @@ const [user, domain] = (email ?? '').split('@');
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
   )}
-  <ul class="contact-links">
+  {email && <ul class="contact-links">
     {email && <li><span>{t.direct}:</span> <a href="#" class="mail-link" data-u={user} data-d={domain}>{user} [at] {domain}</a></li>}
-    {linkedin && <li><span>LinkedIn:</span> <a href={linkedin} rel="noopener" target="_blank">linkedin.com/in/ovidiu-mihail-mihaila ↗</a></li>}
-  </ul>
+  </ul>}
+  {socials.length > 0 && (
+    <div class="social-links">
+      {socials.map(sc => (
+        <a class="social" href={sc.href} rel="noopener me" target="_blank" aria-label={sc.name} title={sc.name}>
+          <svg viewBox={`0 0 ${sc.icon.icon[0]} ${sc.icon.icon[1]}`} width="22" height="22" fill="currentColor" aria-hidden="true"><path d={sc.icon.icon[4] as string} /></svg>
+        </a>
+      ))}
+    </div>
+  )}
 </div>
 <script>
   document.querySelectorAll<HTMLAnchorElement>('.mail-link').forEach(a => {

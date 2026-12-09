@@ -150,3 +150,8 @@ p { color:var(--muted); }
 .early summary::-webkit-details-marker { display:none; }
 .early summary::after { content:'+'; float:right; color:var(--accent); font-family:Inter,system-ui,sans-serif; }
 .early[open] summary::after { content:'–'; }
+
+/* Icoane rețele sociale */
+.social-links { display:flex; gap:12px; margin-top:26px; }
+.social { display:inline-grid; place-items:center; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); color:var(--brand-ink); background:var(--paper); transition:color .15s, border-color .15s, transform .15s; }
+.social:hover, .social:focus-visible { color:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
