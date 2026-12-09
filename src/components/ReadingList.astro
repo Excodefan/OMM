@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'reading'>[]; lang: 'en' | 'ro'; }
+const { items, lang } = Astro.props;
+const T = lang === 'ro'
+  ? { all: 'Toate', take: 'Observația mea', read: 'Citește originalul', title: 'Lecturi selectate', sectors: { healthcare: 'Sănătate', education: 'Educație', energy: 'Energie', business: 'Business', public: 'Servicii publice', other: 'Altele' } }
+  : { all: 'All', take: 'My observation', read: 'Read the original', title: 'Selected reading', sectors: { healthcare: 'Healthcare', education: 'Education', energy: 'Energy', business: 'Business', public: 'Public services', other: 'Other' } };
+const used = [...new Set(items.map(i => i.data.sector))] as (keyof typeof T.sectors)[];
+const paras = (s: string) => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+const fmt = (d: Date) => d.toLocaleDateString(lang === 'ro' ? 'ro-RO' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+<section class="section reading" id="reading">
+  <h2>{T.title}</h2>
+  {used.length > 1 && (
+    <div class="reading-filter" role="group" aria-label="Filter">
+      <button type="button" class="chip-btn active" data-sector="all">{T.all}</button>
+      {used.map(s => <button type="button" class="chip-btn" data-sector={s}>{T.sectors[s] ?? s}</button>)}
+    </div>
+  )}
+  <div class="reading-list">
+    {items.map(it => (
+      <article class="reading-item" data-sector={it.data.sector}>
+        <div class="reading-meta"><span class="chip">{T.sectors[it.data.sector as keyof typeof T.sectors] ?? it.data.sector}</span><span>{it.data.sourceName && `${it.data.sourceName} · `}{fmt(it.data.date)}</span></div>
+        <h3>{it.data.sourceUrl ? <a href={it.data.sourceUrl} rel="noopener" target="_blank">{it.data.title} ↗</a> : it.data.title}</h3>
+        {paras(it.data.summary).map(p => <p>{p}</p>)}
+        {it.data.observation && <div class="reading-take"><strong>{T.take}</strong>{paras(it.data.observation).map(p => <p>{p}</p>)}</div>}
+      </article>
+    ))}
+  </div>
+</section>
+<script is:inline>
+  (function () {
+    var btns = document.querySelectorAll('.reading-filter .chip-btn');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+        var s = b.getAttribute('data-sector');
+        document.querySelectorAll('.reading-item').forEach(function (el) {
+          el.hidden = !(s === 'all' || el.getAttribute('data-sector') === s);
+        });
+      });
+    });
+  })();
+</script>

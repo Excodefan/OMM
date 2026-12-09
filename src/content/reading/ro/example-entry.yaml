@@ -1,0 +1,10 @@
+title: "Exemplu: înlocuiește cu titlul articolului citit"
+sourceName: "Publicație sau autor"
+sourceUrl: "https://example.com"
+date: 2026-12-09
+sector: healthcare
+summary: |-
+  Două-trei propoziții, cu cuvintele tale, despre ce spune articolul sau studiul.
+observation: |-
+  Părerea ta: de ce contează, ce ai pune la îndoială, ce s-ar putea aplica practic.
+draft: true

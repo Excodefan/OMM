@@ -93,6 +93,25 @@ const homeSchema = (lang: 'en' | 'ro') => (lang === 'en' ? {
   contactCta: fields.text({ label: 'Bloc Contact: buton' }),
 });
 
+const sectorOptions = [
+  { label: 'Healthcare / Sănătate', value: 'healthcare' },
+  { label: 'Education / Educație', value: 'education' },
+  { label: 'Energy / Energie', value: 'energy' },
+  { label: 'Business', value: 'business' },
+  { label: 'Public services / Servicii publice', value: 'public' },
+  { label: 'Other / Altele', value: 'other' },
+];
+const readingSchema = (l: { title: string; source: string; url: string; date: string; sector: string; summary: string; obs: string; draft: string }) => ({
+  title: fields.slug({ name: { label: l.title } }),
+  sourceName: fields.text({ label: l.source }),
+  sourceUrl: fields.url({ label: l.url }),
+  date: fields.date({ label: l.date, defaultValue: { kind: 'today' } }),
+  sector: fields.select({ label: l.sector, options: sectorOptions, defaultValue: 'other' }),
+  summary: fields.text({ label: l.summary, multiline: true }),
+  observation: fields.text({ label: l.obs, multiline: true }),
+  draft: fields.checkbox({ label: l.draft, defaultValue: true }),
+});
+
 const projectsSchema = (intro: string, itemLabel: string, name: string, desc: string, status: string) => ({
   intro: fields.text({ label: intro, multiline: true }),
   items: fields.array(
@@ -110,7 +129,7 @@ export default config({
   ui: {
     navigation: {
       Pages: ['homeEn', 'homeRo', 'aboutEn', 'aboutRo', 'contactEn', 'contactRo', 'experienceEn', 'experienceRo', 'projectsEn', 'projectsRo'],
-      Articles: ['postsEn', 'postsRo'],
+      Articles: ['readingEn', 'readingRo', 'postsEn', 'postsRo'],
     },
   },
   singletons: {
@@ -126,6 +145,18 @@ export default config({
     projectsRo: singleton({ label: 'Proiecte (Română)', path: 'src/content/pages/projects-ro', schema: projectsSchema('Introducere', 'Proiecte', 'Nume', 'Descriere', 'Stare (ex. Concept, Activ)') }),
   },
   collections: {
+    readingEn: collection({
+      label: 'Selected Reading (English)',
+      path: 'src/content/reading/en/*',
+      slugField: 'title',
+      schema: readingSchema({ title: 'Title', source: 'Source (publication / author)', url: 'Link to the original', date: 'Date added', sector: 'Domain', summary: 'Summary (in your own words)', obs: 'My observation', draft: 'Draft (hidden from site)' }),
+    }),
+    readingRo: collection({
+      label: 'Lecturi selectate (Română)',
+      path: 'src/content/reading/ro/*',
+      slugField: 'title',
+      schema: readingSchema({ title: 'Titlu', source: 'Sursa (publicație / autor)', url: 'Link către original', date: 'Data adăugării', sector: 'Domeniu', summary: 'Rezumat (cu cuvintele tale)', obs: 'Observația mea', draft: 'Ciornă (ascuns de pe site)' }),
+    }),
     postsEn: collection({
       label: 'Articles (English)',
       path: 'src/content/posts/en/*',

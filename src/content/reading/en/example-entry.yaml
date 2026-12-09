@@ -1,0 +1,10 @@
+title: "Example: replace with the title of the article you read"
+sourceName: "Publication or author"
+sourceUrl: "https://example.com"
+date: 2026-12-09
+sector: healthcare
+summary: |-
+  Two or three sentences, in your own words, on what the article or study says.
+observation: |-
+  Your own take: why it matters, what you would question, what could be applied in practice.
+draft: true
