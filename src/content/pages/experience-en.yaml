@@ -208,7 +208,7 @@ items:
       - "Application Development"
       - "Microsoft Access"
       - "Reporting"
-    story: none
+    story: sefrad
     collapsed: true
   - role: "Engineer / Technical Sales Support"
     organization: "Romforest SA"
