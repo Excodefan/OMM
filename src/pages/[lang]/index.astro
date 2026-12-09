@@ -7,7 +7,7 @@ const lang = Astro.params.lang as Lang; const t = words[lang];
 const h = (await getEntry('home', `home-${lang}`))!.data;
 const paras = (s: string) => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
 ---
-<Base lang={lang}>
+<Base lang={lang} jsonLd>
 <section class="hero"><div><div class="eyebrow">{t.kicker}</div><h1>{h.heroTitle}</h1><p>{h.heroText}</p><div class="actions"><a class="button primary" href={localPath(lang,'experience')}>{h.heroPrimary} ↗</a><a class="button" href={localPath(lang,'about')}>{h.heroSecondary}</a></div></div><div class="hero-art" role="img" aria-label="Abstract layered landscape illustration"><div class="sun"></div><div class="orbit"></div><div class="node"></div></div></section>
 
 <section class="section home-block"><h2>{h.aboutTitle}</h2><div class="home-body">{paras(h.aboutText).map(p => <p>{p}</p>)}<a class="button" href={localPath(lang,'about')}>{h.aboutCta} ↗</a></div></section>
